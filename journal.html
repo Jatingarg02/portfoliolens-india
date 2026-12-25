@@ -1,0 +1,13 @@
+<section>
+<div class="line"><h2>Daily snapshots</h2><strong id="engine">__ENGINE__</strong></div>
+<p>Save a fresh read of your signed-in Kite holdings under a separate name for each account. The date is the capture date in IST, even when prices are from an earlier session.</p>
+<div class="actions chartTools"><label>Portfolio <input id="book" value="Main" maxlength="36"></label><button id="openBook">Open history</button><button id="saveDay">Save today from Kite</button><button id="replaceDay">Replace today</button><button id="bookExport" disabled>Export history</button></div>
+<div class="chartTools"><input type="checkbox" id="onImport"><label for="onImport">Save the first Kite import each day in this tab</label></div>
+<p role="status" id="journalNote">History is stored on this computer by default. Only save on a trusted computer.</p>
+<div id="journalCards" class="grid historyCards"></div>
+<select id="series" aria-label="Snapshot chart"><option value="value">Holdings value</option><option value="gain">Unrealised P&amp;L</option><option value="cost">Invested cost</option><option value="cumulative">Linked price return</option></select>
+<div id="curve"></div>
+<div class="scroll"><table><thead><tr><th>Saved IST</th><th>Stocks</th><th>Cost</th><th>Value</th><th>Change</th><th>Open P&amp;L</th><th>Net buys ₹</th><th>Interval</th><th>Linked</th></tr></thead><tbody id="ledgerRows"></tbody></table></div>
+<p>For each interval, enter purchases minus sales in rupees since the preceding snapshot. Enter 0 for no trades. Leave unknown flows blank. Linked returns stop at missing flows.</p>
+<small>Estimated price returns assume trades at interval end. Cash balances, dividends, taxes and charges are excluded. The separate Nifty model below uses fixed quantities.</small>
+</section>

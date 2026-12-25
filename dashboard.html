@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PortfolioLens India</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#162c37;font:14px/1.5 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main,header{width:min(1160px,94%);margin:auto}nav{background:#102c36;color:white}
+header,.line,.actions,.legend div{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{min-height:74px}header strong{font-size:21px;letter-spacing:-.7px}header span{color:#8ae6ce;font-size:12px;letter-spacing:2px}
+button,label,a{font:inherit;cursor:pointer;font-weight:600;color:#14695c}button,label{background:white;border:1px solid #d5e0e3;border-radius:8px;padding:8px 14px}
+button:hover,label:hover{background:#e1f5ed}label.primary{background:#8ae6ce;color:#103532;border:none}label:focus-within{outline:3px solid #487ee2}label input{position:absolute;width:1px;opacity:0}
+h1,h2,p{margin:0}h1{font-size:29px;letter-spacing:-1px}h2{font-size:17px}p,small,footer{color:#566d78}main>.line{margin:26px 0 18px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(4,1fr)}article,section{background:white;border:1px solid #dfe6ea;border-radius:14px;padding:20px}
+.grid article>b{display:block;font-size:clamp(21px,2.1vw,30px);letter-spacing:-1px}.grid article:first-child{background:#103f42;color:white}.grid article:first-child p{color:#ace2d8}
+.split{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;margin-top:16px}.ring{width:170px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;flex:none}.ring b{display:grid;place-content:center;text-align:center;border-radius:50%;background:white;width:73%;height:73%;font-size:24px}
+small{font-size:12px;font-weight:400}.legend{flex:1;min-width:165px}.legend div{margin:6px 0}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:9px}.allocation{display:flex;align-items:center;gap:30px;flex-wrap:wrap;margin-top:19px}
+.track{background:#edf1f4;height:9px;border-radius:5px;margin:6px 0 13px;overflow:hidden}.track div{height:100%;background:#138271;border-radius:5px}section{margin-top:16px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;margin-top:14px;text-align:right}td,th{padding:12px 10px;border-bottom:1px solid #edf1f3}th{background:#f4f7f8;font-size:12px;color:#4c626e}th button{border:none;background:none;padding:0;color:inherit}td:first-child,td:nth-child(2),th:first-child,th:nth-child(2){text-align:left}td:first-child{font-weight:650}.up{color:#03785d}.down,#error{color:#ba3a44}input[type=search]{border:1px solid #d5e0e3;padding:9px;border-radius:8px}footer{margin:18px 0 36px}#error:not(:empty){padding:12px;background:#ffe6e4;margin:10px 0}#comparison{margin-top:12px}#risk{margin-top:15px}
+@media(max-width:850px){.grid{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}header{padding:14px 0}.allocation{justify-content:center}.grid article{padding:12px}.grid{gap:8px}.grid article>b{font-size:19px}}
+@media print{button:not(th button),label,input,.actions{display:none}*{print-color-adjust:exact}tr,article{break-inside:avoid}.scroll{overflow:visible}td,th{padding:4px;font-size:10px}}
+#warnings{margin-top:16px;border-top:1px solid #dce6ed;padding-top:12px}.flag{color:#974411;background:#fff4df;border-radius:7px;padding:8px;margin:7px 0}
+.barRow{width:100%;display:grid;grid-template-columns:minmax(86px,18%) 1fr minmax(100px,18%);gap:9px;align-items:center;border:0;padding:7px;text-align:left;overflow-wrap:anywhere}
+.barRow b{text-align:right}.rail{display:block;background:linear-gradient(90deg,#f9eded 49.8%,#a6b7bc 49.8% 50.2%,#edf6f4 50.2%);height:16px;position:relative;border-radius:4px}
+.fill{position:absolute;top:2px;height:12px;border-radius:3px}select{padding:8px;border-radius:6px;background:white;color:#12443c;border:1px solid #cbd9dc}
+#bars{max-height:410px;overflow:auto;margin:12px 0}.scrub{width:100%;accent-color:#087466}.chartTools,.historyCards{margin:14px 0}.plot{color:#526674}.plot svg{display:block}#basket{background:#103f42;color:white}button:disabled{opacity:.6}
+@media print{#bars{max-height:none;overflow:visible}.barRow{display:grid!important}.chartTools,.scrub{display:none}}
+#book,.flow{position:static;width:128px;opacity:1;padding:7px;border:1px solid #c6d4de;border-radius:6px}#saveDay{background:#103f42;color:white}.flow{width:112px;margin-right:5px}#ledgerRows td{font-size:13px}#engine{color:#087466}#curve{max-width:900px;margin:10px auto}
+</style>
+<nav><header><strong>◒ &nbsp;PortfolioLens <span>INDIA</span></strong><div class="actions"><button id="demo">Load sample</button><label class="primary">↑ Import holdings<input id="file" type="file" accept=".csv,.xlsx"></label></div></header></nav>
+<main><div class="line"><div><h1>Portfolio overview</h1><p id="source">Loading…</p></div><div class="actions"><button onclick="window.print()">Print / PDF</button><button id="export">↓ Export CSV</button></div></div>
+<!-- kite start -->
+<article class="line"><div><h2>Market prices</h2><p id="quoteStatus" role="status">File prices · Check exchange before refreshing. Blank exchange defaults to NSE.</p></div>
+<div class="actions"><button id="basket">Model 1 year vs Nifty 50</button><button id="kite" style="background:#103f42;color:white">Import from Kite</button><button id="restore" disabled>Restore file prices</button><button id="refresh">Refresh Kite prices</button></div></article>
+<!-- kite end -->
+<div id="error" role="alert"></div><div class="grid" id="metrics"></div>
+<div class="split"><article><h2>Sector allocation</h2><p id="coverage">Share of current value</p><div class="allocation"><div class="ring" id="ring"></div><div class="legend" id="legend"></div></div></article>
+<article><h2>Concentration risk</h2><p>How much depends on a few positions?</p><div id="risk"></div><div id="warnings"></div></article></div>
+<section><div class="line"><h2>Unrealised profit and loss</h2><div class="actions"><select id="groupMode" aria-label="Group by"><option>Stock</option><option>Sector</option></select><select id="unitMode" aria-label="Units"><option>INR</option><option>Percent</option></select></div></div><div id="bars"></div><p id="barInfo"></p></section>
+<section><div class="line"><h2>Holdings</h2><input type="search" id="search" placeholder="Search stock or sector" aria-label="Search holdings"></div><div class="scroll"><table><thead id="head"></thead><tbody id="rows"></tbody></table></div></section>
+<!-- daily ledger -->
+<section><div class="line"><h2>Portfolio vs Nifty 50</h2><div class="actions"><a href="/history.csv" download>History template</a><label>Import history<input id="hist" type="file" accept=".csv"></label></div></div>
+<p>Upload daily portfolio and Nifty 50 levels on matching dates. Use a cash-flow-adjusted series or a period without deposits or withdrawals.</p><div id="comparison"></div></section>
+<footer>Kite refresh sends exchange symbols only · File prices unless refreshed · Unrealised returns exclude fees, taxes and dividends · <a href="/sample.csv" download>Holdings template</a></footer></main>
+<script>
+const $=id=>document.getElementById(id), money=n=>'₹'+n.toLocaleString('en-IN',{maximumFractionDigits:2}),pct=n=>n.toFixed(2)+'%',tone=n=>n<0?'down':'up';
+const txt=(parent,tag,s,cls='')=>{let x=document.createElement(tag);x.textContent=s;x.className=cls;parent.append(x);return x};
+let historySeq=0;
+// analytics module
+let data=[],sort='Value',dir=-1;
+const columns={Symbol:'Stock',Sector:'Sector',Quantity:'Qty',Average:'Avg. cost',Price:'Price',Value:'Value',Gain:'P&L',ReturnPct:'Return',WeightPct:'Weight'};
+function table(){
+ let q=$('search').value.toLowerCase(),body=$('rows');body.replaceChildren();
+ let filtered=data.filter(d=>(d.Symbol+' '+d.Sector).toLowerCase().includes(q)).sort((a,b)=>dir*(typeof a[sort]=='string'?a[sort].localeCompare(b[sort]):a[sort]-b[sort]));
+ for(let d of filtered){let tr=body.insertRow();for(let k in columns)txt(tr,'td',k.endsWith('Pct')?pct(d[k]):['Value','Gain','Price','Average'].includes(k)?money(d[k]):d[k],['Gain','ReturnPct'].includes(k)?tone(d[k]):'')}
+ if(!filtered.length)txt(body.insertRow(),'td','No matching holdings').colSpan=9;
+}
+let tr=$('head').insertRow();for(let k in columns)txt(txt(tr,'th',''),'button',columns[k]+' ↕').onclick=()=>{dir=sort===k?-dir:1;sort=k;table()};
+$('search').oninput=table;
+function render(){
+ let sum=k=>data.reduce((n,d)=>n+d[k],0),cost=sum('Cost'),value=sum('Value'),gain=value-cost;
+ $('metrics').replaceChildren();
+ for(let [name,val,c] of [['Current value',money(value)],['Invested',money(cost)],['Unrealised P&L',money(gain),tone(gain)],['Total return',pct(gain/cost*100),tone(gain)]]){
+ let card=txt($('metrics'),'article','');txt(card,'p',name);txt(card,'b',val,c)}
+ const missing=data.filter(d=>d.Sector==='Unclassified');
+ $('coverage').textContent=(data.length-missing.length)+' of '+data.length+' classified'+(missing.length?' · Unclassified: '+missing.map(d=>d.Symbol).join(', '):' · Share of current value');
+ let groups=new Map();for(let d of data)groups.set(d.Sector,(groups.get(d.Sector)||0)+d.WeightPct);
+ let sectors=[...groups].sort((a,b)=>b[1]-a[1]),colors=['#107d71','#486ac6','#e9a744','#805eb2','#48b5c9','#c76b80','#758695'],start=0;
+ $('legend').replaceChildren();$('ring').replaceChildren();
+ let center=txt($('ring'),'b',data.length);txt(center,'small','Holdings');
+ if(sectors.length>7)sectors=sectors.slice(0,6).concat([['Remaining sectors',sectors.slice(6).reduce((a,b)=>a+b[1],0)]]);
+ $('ring').style.background='conic-gradient('+sectors.map(([s,v],i)=>{
+ let row=txt($('legend'),'div',''),name=txt(row,'span',s),dot=document.createElement('i');dot.style.background=colors[i];name.prepend(dot);txt(row,'b',pct(v));return colors[i]+' '+start+'% '+(start+=v)+'%'}).join(',')+')';
+ $('risk').replaceChildren();
+ for(let [label,w] of [[data[0].Symbol,data[0].WeightPct],['Top '+Math.min(3,data.length)+' holdings',data.slice(0,3).reduce((n,d)=>n+d.WeightPct,0)],['Largest group · '+sectors[0][0],sectors[0][1]]]){
+ let row=txt($('risk'),'div','','line');txt(row,'span',label);txt(row,'b',pct(w));txt(txt($('risk'),'div','','track'),'div','').style.width=w+'%'}
+ showConcentration();pnl();$('search').value='';table()
+}
+// quotes start
+// ledger module
+$('basket').onclick=async()=>{
+ if(!data.length)return;
+ const seq=++historySeq,btn=$('basket');
+ btn.disabled=true;btn.textContent='Loading daily closes...';
+ const name=$('source').textContent;
+ try{
+  const res=await fetch('/basket',{method:'POST',headers:{'X-PortfolioLens':'history'},body:JSON.stringify(data.map(d=>({key:d.Exchange+':'+d.Symbol,qty:d.Quantity})))});
+  const rows=await res.json();
+  if(seq!==historySeq)return;
+  if(!res.ok)throw Error(rows.error);
+  $('error').textContent='';
+  showHistory(rows,'Model using fixed quantities from '+name+'. Hypothetical price returns only. Actual trades and dividends excluded.');
+  $('comparison').scrollIntoView?.({behavior:'smooth'});
+ }catch(e){if(seq===historySeq)$('error').textContent='Model unavailable. '+e.message+' Existing results unchanged.'}
+ finally{btn.disabled=false;btn.textContent='Model 1 year vs Nifty 50'}
+};
+columns.Exchange='Exchange';columns.TimeIST='Trade / quote IST';
+for(const key of ['Exchange','TimeIST'])txt(txt(tr,'th',''),'button',columns[key]+' ↕').onclick=()=>{dir=sort===key?-dir:1;sort=key;table()};
+let original=[],revision=0,brokerNote='';
+$('kite').onclick=async()=>{
+ const id=revision;
+ const button=$('kite');
+ button.disabled=true;
+ button.textContent='Importing…';
+ try{
+  const saveBook=$('onImport').checked?bookName():'';
+  const response=await fetch('/kite-holdings',{method:'POST',headers:{'X-PortfolioLens':'holdings'},body:saveBook?JSON.stringify({book:saveBook}):'import'});
+  const result=await response.json();
+  if(id!==revision)return;
+  if(!response.ok)throw Error(result.error);
+  if(!result.rows?.length)throw Error('No holdings returned.');
+  if(result.journal && saveBook===bookName())paintBook(result.journal);
+  if(result.storageError)$('journalNote').textContent=result.storageError;
+  historySeq++;data=result.rows;
+  brokerNote='Imported '+result.checked+' · Trade times unknown. Refresh for timestamps. '+result.note;
+  $('source').textContent='Zerodha Kite · '+data.length+' holdings · INR';
+  $('comparison').replaceChildren();
+  $('error').textContent='';
+  resetQuotes();render();
+ }catch(e){if(id===revision)$('error').textContent='Kite import failed. '+e.message+' Previous holdings unchanged.'}
+ finally{button.disabled=false;button.textContent='Import from Kite'}
+};
+function resetQuotes(){
+ revision++;
+ original=data.map(d=>({...d,TimeIST:d.TimeIST||'File'}));
+ data=original;
+ $('restore').disabled=true;
+ $('restore').textContent=brokerNote?'Restore imported prices':'Restore file prices';
+ $('quoteStatus').textContent=brokerNote||'File prices · Check exchange before refreshing. Blank exchange defaults to NSE.';
+}
+$('restore').onclick=()=>{data=original;resetQuotes();render()};
+$('refresh').onclick=async()=>{
+ if(!data.length)return;
+ const id=revision;
+ $('refresh').disabled=true;
+ $('refresh').textContent='Checking Kite…';
+ try{
+  const keys=data.map(d=>d.Exchange+':'+d.Symbol);
+  const res=await fetch('/quotes',{method:'POST',body:JSON.stringify(keys)});
+  const batch=await res.json();
+  if(id!==revision)return;
+  if(!res.ok)throw Error(batch.error);
+  const updated=data.map((d,i)=>{
+    const q=batch.prices[keys[i]],Value=q.Price*d.Quantity,Gain=Value-d.Cost;
+    return {...d,...q,Value,Gain,ReturnPct:100*Gain/d.Cost};
+  });
+  const total=updated.reduce((sum,d)=>sum+d.Value,0);
+  for(const d of updated)d.WeightPct=100*d.Value/total;
+  data=updated.sort((a,b)=>b.Value-a.Value);
+  const old=data.filter(d=>d.Source!=='Kite').length;
+  $('quoteStatus').textContent='Kite snapshot checked '+batch.checked+(old?' · '+old+' old or unverified timestamps (>2 min or unknown)':'')+' · Refresh manually';
+  $('restore').disabled=false;
+  $('error').textContent='';
+  render();
+ }catch(e){if(id===revision)$('error').textContent='Refresh failed. '+e.message+' Prices unchanged.'}
+ finally{$('refresh').disabled=false;$('refresh').textContent='Refresh Kite prices'}
+};
+// quotes end
+async function load(file,history=false){
+ const seq=++historySeq;
+ try{
+ let body=typeof file==='string'?await (await fetch(file)).blob():file;
+ let r=await fetch(history?'/history':'/holdings',{method:'POST',body}),result=await r.json();
+ if(!r.ok)throw Error(result.error);
+ $('error').textContent='';
+ if(history){
+ if(seq!==historySeq)return;
+ showHistory(result,file.name||'Illustrative sample');
+ }else{historySeq++;data=result;
+ if(typeof resetQuotes==='function'){brokerNote='';resetQuotes()}
+ $('source').textContent=(file.name||'Sample portfolio · Illustrative positions')+' · INR';$('comparison').replaceChildren();render()}
+ }catch(e){$('error').textContent='Import failed. '+e.message+' Previous results unchanged.'}
+}
+for(let id of ['file','hist'])$(id).onchange=e=>{if(e.target.files.length)load(e.target.files[0],id==='hist');e.target.value=''};
+$('export').onclick=()=>{if(!data.length)return;let keys=Object.keys(data[0]),csv=[keys,...data.map(d=>keys.map(k=>d[k]))].map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='portfolio-report.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)};
+$('demo').onclick=async()=>{await load('/sample.csv');if($('source').textContent.startsWith('Sample portfolio'))await load('/history.csv',true)};$('demo').click();
+</script></html>
