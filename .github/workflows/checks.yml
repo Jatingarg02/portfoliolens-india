@@ -1,0 +1,25 @@
+name: PortfolioLens checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install -r requirements-core.txt
+      - run: python -m unittest discover -v
+      - run: python build.py
+      - run: git diff --exit-code -- PortfolioLens.html
+      - run: |
+          node check.js
+          node check_prices.js
+          node check_risk.js
+          node check_journal.js
