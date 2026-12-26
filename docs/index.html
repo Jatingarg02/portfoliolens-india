@@ -26,19 +26,75 @@ small{font-size:12px;font-weight:400}.legend{flex:1;min-width:165px}.legend div{
 #bars{max-height:410px;overflow:auto;margin:12px 0}.scrub{width:100%;accent-color:#087466}.chartTools,.historyCards{margin:14px 0}.plot{color:#526674}.plot svg{display:block}#basket{background:#103f42;color:white}button:disabled{opacity:.6}
 @media print{#bars{max-height:none;overflow:visible}.barRow{display:grid!important}.chartTools,.scrub{display:none}}
 #book,.flow{position:static;width:128px;opacity:1;padding:7px;border:1px solid #c6d4de;border-radius:6px}#saveDay{background:#103f42;color:white}.flow{width:112px;margin-right:5px}#ledgerRows td{font-size:13px}#engine{color:#087466}#curve{max-width:900px;margin:10px auto}
+
+.chartTools button[aria-pressed=true]{background:#103f42;color:white}
+.mobileSort{display:none}
+main{overflow-wrap:anywhere}
+.grid>*,.split>*,.line>*{min-width:0}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.quick a{display:inline-flex;align-items:center;padding:7px 12px;background:#e1f2ed;border-radius:22px;text-decoration:none}
+.quick a:hover{background:#c7e8de}
+section{scroll-margin-top:12px}
+.scrub{margin:0;height:36px}
+@media screen and (max-width:760px){
+ header,.actions,.line{gap:8px}
+ header .actions,main>.line .actions,section .actions{width:100%}
+ button,label,select,input[type=search],.quick a,section .actions a{min-height:44px}
+ .actions>*{flex:auto;text-align:center;display:grid;align-items:center}
+ .actions select{display:block;font-size:16px}
+ header .actions>*{padding:8px 6px}
+ h1{font-size:25px}
+ main>.line{margin:18px 0 12px}
+ .quick{gap:6px}
+ .quick a{padding:6px 10px;font-size:13px}
+ .split{gap:12px}
+ section,.split article{padding:14px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .grid article{padding:10px}
+ .grid article p{font-size:13px}
+ .grid article>b{font-size:clamp(16px,5.25vw,21px);letter-spacing:-.6px}
+ .allocation{gap:12px}
+ .legend div{margin:9px 0}
+ .barRow{grid-template-columns:1fr auto;gap:6px;padding:8px 2px}
+ .rail{grid-row:2;grid-column:1/-1;height:12px}
+ #search{width:100%;font-size:16px}
+ .mobileSort{display:flex;gap:8px;margin-top:10px}
+ .mobileSort select{flex:1;font-size:16px;min-width:0}
+ .scroll{overflow:visible}
+ table,tbody{display:block;white-space:normal}
+ thead{display:none}
+ #rows tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 6px;border:1px solid #dce6ea;border-radius:10px;padding:12px;margin:12px 0}
+ #rows td{border:0;padding:0;text-align:left;font-size:13px;font-weight:600}
+ #rows td:first-child{grid-column:span 2;font-size:15px}
+ #rows td:nth-child(2){color:#526674;text-align:right;font-weight:400}
+ #rows td:nth-child(n+3)::before{display:block;content:attr(data-label);color:#526674;font-size:12px;font-weight:400}
+ #rows td:nth-child(6){grid-row:2;grid-column:1}
+ #rows td:nth-child(7){grid-row:2;grid-column:2}
+ #rows td:nth-child(8){grid-row:2;grid-column:3}
+ #rows td[colspan]{grid-column:1/-1}
+ .scrub{height:44px}
+}
+@media screen and (max-width:400px){
+ #rows tr{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #rows td:first-child{grid-column:1}
+ #rows td:nth-child(8){grid-row:3;grid-column:1}
+ #rows td:nth-child(9){grid-row:3;grid-column:2}
+}
+@media print{.quick{display:none}}
 </style>
 <nav><header><strong>◒ &nbsp;PortfolioLens <span>INDIA</span></strong><div class="actions"><button id="demo">Load sample</button><label class="primary">↑ Import holdings CSV<input id="file" type="file" accept=".csv"></label></div></header></nav>
 <main><div class="line"><div><h1>Portfolio overview</h1><p id="source">Loading…</p></div><div class="actions"><button onclick="window.print()">Print / PDF</button><button id="export">↓ Export CSV</button></div></div>
 
-<p style="margin-bottom:14px;font-size:13px">Explore the sample or import a holdings CSV. Files are processed in this tab. Reload to clear your data.</p><div id="error" role="alert"></div><div class="grid" id="metrics"></div>
+<p style="margin-bottom:14px;font-size:13px">Explore the sample or import a holdings CSV. Files are processed in this tab. Reload to clear your data.</p><div class="quick"><a href="#holdings">Holdings</a><a href="#nifty">Nifty 50</a><a href="tour.gif" target="_blank" rel="noopener noreferrer">View tour ↗</a></div>
+<div id="error" role="alert"></div><div class="grid" id="metrics"></div>
 <div class="split"><article><h2>Sector allocation</h2><p id="coverage">Share of current value</p><div class="allocation"><div class="ring" id="ring"></div><div class="legend" id="legend"></div></div></article>
 <article><h2>Concentration risk</h2><p>How much depends on a few positions?</p><div id="risk"></div><div id="warnings"></div></article></div>
 <section><div class="line"><h2>Unrealised profit and loss</h2><div class="actions"><select id="groupMode" aria-label="Group by"><option>Stock</option><option>Sector</option></select><select id="unitMode" aria-label="Units"><option>INR</option><option>Percent</option></select></div></div><div id="bars"></div><p id="barInfo"></p></section>
-<section><div class="line"><h2>Holdings</h2><input type="search" id="search" placeholder="Search stock or sector" aria-label="Search holdings"></div><div class="scroll"><table><thead id="head"></thead><tbody id="rows"></tbody></table></div></section>
+<section id="holdings"><div class="line"><h2>Holdings</h2><input type="search" id="search" placeholder="Search stock or sector" aria-label="Search holdings"></div><div class="mobileSort"><select id="sortBy" aria-label="Sort holdings"></select><button id="direction">Descending</button></div><div class="scroll"><table><thead id="head"></thead><tbody id="rows"></tbody></table></div></section>
 <!-- daily ledger -->
-<section><div class="line"><h2>Portfolio vs Nifty 50</h2><div class="actions"><a href="/history.csv" download>History template</a><label>Import history<input id="hist" type="file" accept=".csv"></label></div></div>
+<section id="nifty"><div class="line"><h2>Portfolio vs Nifty 50</h2><div class="actions"><a href="/history.csv" download>History template</a><label>Import history<input id="hist" type="file" accept=".csv"></label></div></div>
 <p>Upload daily portfolio and Nifty 50 levels on matching dates. Use a cash-flow-adjusted series or a period without deposits or withdrawals.</p><div id="comparison"></div></section>
-<footer>CSV files stay in this browser · <a href="https://github.com/Jatingarg02/portfoliolens-india" target="_blank" rel="noopener noreferrer">Source code and local Kite setup</a> · Unrealised returns exclude fees, taxes and dividends · <a href="/sample.csv" download>Holdings template</a></footer></main>
+<footer>CSV files stay in this browser · <a href="https://github.com/Jatingarg02/portfoliolens-india" target="_blank" rel="noopener noreferrer">Source code and local Kite setup</a> · Unrealised returns exclude fees, taxes and dividends · <a href="/sample.csv" download>Holdings template</a> · <a href="https://github.com/Jatingarg02/portfoliolens-india/issues/new/choose" rel="noreferrer" target="_blank">Feedback (sample data only)</a><span id="privacy"></span></footer></main>
 <script>
 const sectorsBySymbol={"HDFCBANK": "Banking", "ICICIBANK": "Banking", "AXISBANK": "Banking", "KOTAKBANK": "Banking", "SBIN": "Banking", "INDUSINDBK": "Banking", "AUBANK": "Banking", "BANKBARODA": "Banking", "CANBK": "Banking", "PNB": "Banking", "IDFCFIRSTB": "Banking", "FEDERALBNK": "Banking", "RBLBANK": "Banking", "YESBANK": "Banking", "BANDHANBNK": "Banking", "UNIONBANK": "Banking", "INDIANB": "Banking", "IOB": "Banking", "MAHABANK": "Banking", "BANKINDIA": "Banking", "UCOBANK": "Banking", "IDBI": "Banking", "KARURVYSYA": "Banking", "EQUITASBNK": "Banking", "UJJIVANSFB": "Banking", "BAJFINANCE": "Financial services", "BAJAJFINSV": "Financial services", "HDBFS": "Financial services", "HDFCAMC": "Financial services", "ICICIAMC": "Financial services", "NAM-INDIA": "Financial services", "UTIAMC": "Financial services", "BSE": "Financial services", "MCX": "Financial services", "CDSL": "Financial services", "CAMS": "Financial services", "KFINTECH": "Financial services", "ANGELONE": "Financial services", "MOTILALOFS": "Financial services", "JIOFIN": "Financial services", "SHRIRAMFIN": "Financial services", "CHOLAFIN": "Financial services", "MUTHOOTFIN": "Financial services", "MANAPPURAM": "Financial services", "SBICARD": "Financial services", "PFC": "Financial services", "RECLTD": "Financial services", "IRFC": "Financial services", "IREDA": "Financial services", "HUDCO": "Financial services", "LICHSGFIN": "Financial services", "BAJAJHFL": "Financial services", "M&MFIN": "Financial services", "360ONE": "Financial services", "ABCAPITAL": "Financial services", "LTF": "Financial services", "HDFCLIFE": "Insurance", "SBILIFE": "Insurance", "LICI": "Insurance", "ICICIPRULI": "Insurance", "ICICIGI": "Insurance", "STARHEALTH": "Insurance", "GICRE": "Insurance", "NETWEB": "Technology", "INFY": "Technology", "TCS": "Technology", "HCLTECH": "Technology", "WIPRO": "Technology", "TECHM": "Technology", "LTIM": "Technology", "LTM": "Technology", "PERSISTENT": "Technology", "COFORGE": "Technology", "MPHASIS": "Technology", "LTTS": "Technology", "OFSS": "Technology", "KPITTECH": "Technology", "TATAELXSI": "Technology", "TATATECH": "Technology", "CYIENT": "Technology", "BSOFT": "Technology", "NH": "Healthcare", "APOLLOHOSP": "Healthcare", "MAXHEALTH": "Healthcare", "FORTIS": "Healthcare", "RAINBOW": "Healthcare", "ASTERDM": "Healthcare", "MEDANTA": "Healthcare", "KIMS": "Healthcare", "YATHARTH": "Healthcare", "HCG": "Healthcare", "LALPATHLAB": "Healthcare", "METROPOLIS": "Healthcare", "SUNPHARMA": "Healthcare", "CIPLA": "Healthcare", "DIVISLAB": "Healthcare", "DRREDDY": "Healthcare", "LUPIN": "Healthcare", "AUROPHARMA": "Healthcare", "ZYDUSLIFE": "Healthcare", "TORNTPHARM": "Healthcare", "ALKEM": "Healthcare", "MANKIND": "Healthcare", "BIOCON": "Healthcare", "GLENMARK": "Healthcare", "ABBOTINDIA": "Healthcare", "SYNGENE": "Healthcare", "LAURUSLABS": "Healthcare", "MARICO": "Consumer", "HINDUNILVR": "Consumer", "ITC": "Consumer", "NESTLEIND": "Consumer", "BRITANNIA": "Consumer", "TATACONSUM": "Consumer", "DABUR": "Consumer", "GODREJCP": "Consumer", "VBL": "Consumer", "COLPAL": "Consumer", "PATANJALI": "Consumer", "EMAMILTD": "Consumer", "RADICO": "Consumer", "UBL": "Consumer", "UNITDSPR": "Consumer", "AWL": "Consumer", "TATASTEEL": "Metals", "JSWSTEEL": "Metals", "HINDALCO": "Metals", "VEDL": "Metals", "SAIL": "Metals", "HINDZINC": "Metals", "JINDALSTEL": "Metals", "JSL": "Metals", "RATNAVEER": "Metals", "NMDC": "Metals", "NATIONALUM": "Metals", "APLAPOLLO": "Metals", "WELCORP": "Metals", "HINDCOPPER": "Metals", "NTPC": "Power", "POWERGRID": "Power", "TATAPOWER": "Power", "ADANIPOWER": "Power", "ADANIGREEN": "Power", "NHPC": "Power", "SJVN": "Power", "TORNTPOWER": "Power", "JSWENERGY": "Power", "NTPCGREEN": "Power", "CESC": "Power", "RELIANCE": "Energy", "ONGC": "Energy", "OIL": "Energy", "BPCL": "Energy", "IOC": "Energy", "HINDPETRO": "Energy", "GAIL": "Energy", "PETRONET": "Energy", "IGL": "Energy", "MGL": "Energy", "ATGL": "Energy", "COALINDIA": "Energy", "ENRIN": "Industrials", "SIEMENS": "Industrials", "ABB": "Industrials", "POWERINDIA": "Industrials", "BHEL": "Industrials", "CGPOWER": "Industrials", "CUMMINSIND": "Industrials", "THERMAX": "Industrials", "SUZLON": "Industrials", "INOXWIND": "Industrials", "BDL": "Industrials", "HAL": "Industrials", "BEL": "Industrials", "MAZDOCK": "Industrials", "COCHINSHIP": "Industrials", "GRSE": "Industrials", "BHARATFORG": "Industrials", "AIAENG": "Industrials", "TRITURBINE": "Industrials", "KAYNES": "Industrials", "DIXON": "Industrials", "LT": "Infrastructure", "ADANIPORTS": "Infrastructure", "GMRINFRA": "Infrastructure", "GMRAIRPORT": "Infrastructure", "IRCON": "Infrastructure", "RVNL": "Infrastructure", "NBCC": "Infrastructure", "KEI": "Infrastructure", "POLYCAB": "Infrastructure", "KEC": "Infrastructure", "KPIL": "Infrastructure", "NCC": "Infrastructure", "MARUTI": "Automobiles", "M&M": "Automobiles", "TATAMOTORS": "Automobiles", "TMPV": "Automobiles", "TMCV": "Automobiles", "BAJAJ-AUTO": "Automobiles", "EICHERMOT": "Automobiles", "HEROMOTOCO": "Automobiles", "TVSMOTOR": "Automobiles", "ASHOKLEY": "Automobiles", "HYUNDAI": "Automobiles", "MOTHERSON": "Automobiles", "BOSCHLTD": "Automobiles", "TIINDIA": "Automobiles", "EXIDEIND": "Automobiles", "AMARAJABAT": "Automobiles", "BALKRISIND": "Automobiles", "MRF": "Automobiles", "BHARTIARTL": "Telecom", "IDEA": "Telecom", "INDUSTOWER": "Telecom", "TATACOMM": "Telecom", "BHARTIHEXA": "Telecom", "TITAN": "Retail", "TRENT": "Retail", "DMART": "Retail", "KALYANKJIL": "Retail", "SENCO": "Retail", "TBZ": "Retail", "PCJEWELLER": "Retail", "NYKAA": "Retail", "VEDANTFASH": "Retail", "ABFRL": "Retail", "ASIANPAINT": "Consumer durables", "BERGEPAINT": "Consumer durables", "HAVELLS": "Consumer durables", "VOLTAS": "Consumer durables", "BLUESTARCO": "Consumer durables", "CROMPTON": "Consumer durables", "WHIRLPOOL": "Consumer durables", "VGUARD": "Consumer durables", "ULTRACEMCO": "Materials", "GRASIM": "Materials", "AMBUJACEM": "Materials", "ACC": "Materials", "SHREECEM": "Materials", "DALBHARAT": "Materials", "RAMCOCEM": "Materials", "JKCEMENT": "Materials", "PIDILITIND": "Chemicals", "SRF": "Chemicals", "UPL": "Chemicals", "TATACHEM": "Chemicals", "PIIND": "Chemicals", "DEEPAKNTR": "Chemicals", "SOLARINDS": "Chemicals", "COROMANDEL": "Chemicals", "FLUOROCHEM": "Chemicals", "DLF": "Real estate", "GODREJPROP": "Real estate", "LODHA": "Real estate", "OBEROIRLTY": "Real estate", "PRESTIGE": "Real estate", "PHOENIXLTD": "Real estate", "BRIGADE": "Real estate", "INDIGO": "Travel & hospitality", "IRCTC": "Travel & hospitality", "INDHOTEL": "Travel & hospitality", "LEMONTREE": "Travel & hospitality", "EIHOTEL": "Travel & hospitality", "ETERNAL": "Digital services", "ZOMATO": "Digital services", "SWIGGY": "Digital services", "NAUKRI": "Digital services", "PAYTM": "Digital services", "POLICYBZR": "Digital services", "ADANIENT": "Diversified", "GOLDBEES": "Gold ETF", "GOLDIETF": "Gold ETF", "HDFCGOLD": "Gold ETF", "SETFGOLD": "Gold ETF", "AXISGOLD": "Gold ETF", "GOLD1": "Gold ETF", "NIFTYBEES": "Index ETF", "JUNIORBEES": "Index ETF", "SETFNIF50": "Index ETF", "BANKBEES": "Index ETF", "MON100": "Index ETF", "NIFTYIETF": "Index ETF"};const aliases=[["symbol", "instrument", "tradingsymbol", "stock"], ["quantityavailable", "qty", "quantity", "netqty"], ["averageprice", "avgcost", "avgprice", "averagecost", "average"], ["ltp", "lastprice", "previousclosingprice", "closingprice", "cmp", "price"], ["sector", "industry"]],samples={"/sample.csv": "Symbol,Sector,Quantity Available,Average Price,Previous Closing Price\nHDFCBANK,Banking,125,865,942\nINFY,Technology,60,1450,1620\nSUNPHARMA,Healthcare,40,1700,1924\nMARICO,Consumer,100,712,685\nSBIN,Banking,65,812,920\nTATASTEEL,Metals,300,165,150\nHCLTECH,Technology,24,1495,1610\nNH,Healthcare,16,1660,1845\n", "/history.csv": "Date,Portfolio,Nifty50\n2026-01-01,500000.00,24644.08\n2026-01-02,505441.45,24736.92\n2026-01-05,509799.99,24815.83\n2026-01-06,512353.55,24876.72\n2026-01-07,512968.29,24916.62\n2026-01-08,512109.53,24933.84\n2026-01-09,510634.39,24928.13\n2026-01-12,509446.65,24900.65\n2026-01-13,509145.49,24853.92\n2026-01-14,509801.67,24791.65\n2026-01-15,510945.37,24718.52\n2026-01-16,511769.66,24639.89\n2026-01-19,511470.80,24561.45\n2026-01-20,509594.74,24488.89\n2026-01-21,506256.01,24427.53\n2026-01-22,502143.37,24381.99\n2026-01-23,498307.09,24355.91\n2026-01-26,495805.20,24351.72\n2026-01-27,495339.91,24370.49\n2026-01-28,497019.18,24411.87\n2026-01-29,500332.21,24474.08\n2026-01-30,504346.76,24554.07\n2026-02-02,508053.72,24647.67\n2026-02-03,510728.98,24749.87\n2026-02-04,512177.05,24855.12\n2026-02-05,512766.25,24957.70\n2026-02-06,513244.50,25052.02\n2026-02-09,514408.16,25133.04\n2026-02-10,516752.24,25196.52\n2026-02-11,520237.04,25239.33\n2026-02-12,524262.56,25259.61\n2026-02-13,527862.70,25256.91\n2026-02-16,530047.95,25232.20\n2026-02-17,530168.40,25187.84\n2026-02-18,528160.44,25127.38\n2026-02-19,524583.97,25055.39\n2026-02-20,520435.05,24977.17\n2026-02-23,516803.49,24898.37\n2026-02-24,514502.54,24824.71\n2026-02-25,513808.22,24761.58\n2026-02-26,514403.91,24713.70\n2026-02-27,515548.01,24684.87\n2026-03-02,516398.43,24677.69\n2026-03-03,516368.43,24693.40\n2026-03-04,515376.91,24731.85\n2026-03-05,513896.79,24791.44\n2026-03-06,512782.17,24869.29\n2026-03-09,512939.01,24961.36\n2026-03-10,514964.54,25062.73\n2026-03-11,518892.59,25167.91\n2026-03-12,524143.08,25271.17\n2026-03-13,529697.09,25366.89\n2026-03-16,534433.93,25449.94\n2026-03-17,537506.02,25515.96\n2026-03-18,538612.66,25561.64\n2026-03-19,538072.16,25584.97\n2026-03-20,536667.71,25585.29\n2026-03-23,535327.26,25563.40\n2026-03-24,534760.01,25521.47\n2026-03-25,535187.65,25462.90\n2026-03-26,536272.12,25392.15\n2026-03-27,537266.37,25314.43\n2026-03-30,537329.71,25235.38\n2026-03-31,535886.58,25160.72\n2026-04-01,532890.44,25095.90\n"};
 // Offline fallback for CSV files. The Python versions also support Excel.
@@ -166,6 +222,7 @@ function stats(rows){
  return {dd,draw,beta:xx/(n-1)>1e-16?xy/xx:null,vol:100*Math.sqrt(252*yy/(n-1))};
 }
 
+let chartObserver;
 function showHistory(rows,label){
  if(rows.length<2)throw Error('Two or more dates are required.');
  const c=$('comparison'),first=rows[0],last=rows.at(-1),m=stats(rows);
@@ -182,37 +239,51 @@ function showHistory(rows,label){
  const controls=txt(c,'div','','actions chartTools'),growth=txt(controls,'button','Growth of 100'),fall=txt(controls,'button','Drawdown');
  const plot=txt(c,'div','','plot'),readout=txt(c,'p',''),slider=txt(c,'input','','scrub');
  slider.type='range';slider.min=0;slider.max=rows.length-1;slider.value=rows.length-1;slider.title='Inspect date';
+ let drawdown=false;
  function paint(isDD){
+  drawdown=isDD;
+  growth.setAttribute('aria-pressed',String(!isDD));
+  fall.setAttribute('aria-pressed',String(isDD));
+  const width=Math.min(900,Math.max(320,plot.clientWidth||900)),span=width-80;
   const lines=isDD?[m.draw]:[rows.map(r=>r.Portfolio),rows.map(r=>r.Nifty50)];
   let lo=Infinity,hi=-Infinity;
   for(let line of lines)for(let v of line){lo=Math.min(lo,v);hi=Math.max(hi,v)}
   const range=hi-lo||1;
-  const xpos=i=>60+820*i/(rows.length-1);
+  const xpos=i=>60+span*i/(rows.length-1);
   const ypos=v=>192-170*(v-lo)/range;
-  const grid=[0,0.5,1].map(f=>'<path d="M60 '+ypos(lo+range*f)+'H880" stroke="#dfe8eb"/><text x="2" y="'+(ypos(lo+range*f)+5)+'">'+(lo+range*f).toFixed(1)+'</text>').join('');
+  const grid=[0,0.5,1].map(f=>'<path d="M60 '+ypos(lo+range*f)+'H'+(width-20)+'" stroke="#dfe8eb"/><text x="2" y="'+(ypos(lo+range*f)+5)+'">'+(lo+range*f).toFixed(1)+'</text>').join('');
   const paths=lines.map((line,k)=>'<polyline fill="none" stroke="'+(isDD?'#bd4646':k?'#486ac6':'#087466')+'" stroke-width="3" points="'+line.map((v,i)=>xpos(i)+','+ypos(v)).join(' ')+'"/>').join('');
-  plot.innerHTML='<svg viewBox="0 0 900 218" width="100%" role="img" aria-label="Historical series by observation">'+grid+paths+'<line id="marker" y1="10" y2="201" stroke="#526674" stroke-dasharray="4 4"/></svg>';
+  plot.innerHTML='<svg viewBox="0 0 '+width+' 218" width="100%" role="img" aria-label="Historical series by observation">'+grid+paths+'<line id="marker" y1="10" y2="201" stroke="#526674" stroke-dasharray="4 4"/></svg>';
   function inspect(){
    const i=Number(slider.value),r=rows[i];
    const marker=$('marker');if(marker?.setAttribute)for(let key of ['x1','x2'])marker.setAttribute(key,xpos(i));
    readout.textContent=r.Date+' · '+(isDD?'Drawdown '+pct(m.draw[i]):'Portfolio (green) '+r.Portfolio.toFixed(2)+' · Nifty 50 (blue) '+r.Nifty50.toFixed(2));
   }
   slider.oninput=inspect;inspect();
-  plot.onpointermove=e=>{let rect=plot.getBoundingClientRect();slider.value=Math.round(((e.clientX-rect.left)*900/rect.width-60)/820*(rows.length-1));inspect()};
+  plot.onpointermove=e=>{let rect=plot.getBoundingClientRect();slider.value=Math.round(((e.clientX-rect.left)*width/rect.width-60)/span*(rows.length-1));inspect()};
  }
  growth.onclick=()=>paint(false);fall.onclick=()=>paint(true);paint(false);
+ chartObserver?.disconnect();
+ if(typeof ResizeObserver!=='undefined'){
+  chartObserver=new ResizeObserver(()=>paint(drawdown));
+  chartObserver.observe(plot);
+ }
  txt(c,'small','Move the slider to inspect each observation. Volatility uses 252 sessions per year. Beta measures sensitivity to Nifty 50 returns.');
 }
 
 let data=[],sort='Value',dir=-1;
 const columns={Symbol:'Stock',Sector:'Sector',Quantity:'Qty',Average:'Avg. cost',Price:'Price',Value:'Value',Gain:'P&L',ReturnPct:'Return',WeightPct:'Weight'};
 function table(){
+ $('sortBy').value=sort; $('direction').textContent=dir===1?'Ascending':'Descending';
  let q=$('search').value.toLowerCase(),body=$('rows');body.replaceChildren();
  let filtered=data.filter(d=>(d.Symbol+' '+d.Sector).toLowerCase().includes(q)).sort((a,b)=>dir*(typeof a[sort]=='string'?a[sort].localeCompare(b[sort]):a[sort]-b[sort]));
- for(let d of filtered){let tr=body.insertRow();for(let k in columns)txt(tr,'td',k.endsWith('Pct')?pct(d[k]):['Value','Gain','Price','Average'].includes(k)?money(d[k]):d[k],['Gain','ReturnPct'].includes(k)?tone(d[k]):'')}
+ for(let d of filtered){let tr=body.insertRow();for(let k in columns)txt(tr,'td',k.endsWith('Pct')?pct(d[k]):['Value','Gain','Price','Average'].includes(k)?money(d[k]):d[k],['Gain','ReturnPct'].includes(k)?tone(d[k]):'').setAttribute('data-label',columns[k])}
  if(!filtered.length)txt(body.insertRow(),'td','No matching holdings').colSpan=9;
 }
 let tr=$('head').insertRow();for(let k in columns)txt(txt(tr,'th',''),'button',columns[k]+' ↕').onclick=()=>{dir=sort===k?-dir:1;sort=k;table()};
+for(const k in columns)txt($('sortBy'),'option','Sort by '+columns[k]).value=k;
+$('sortBy').onchange=e=>{sort=e.target.value;dir=['Sector','Symbol'].includes(sort)?1:-1;table()};
+$('direction').onclick=()=>{dir=-dir;table()};
 $('search').oninput=table;
 function render(){
  let sum=k=>data.reduce((n,d)=>n+d[k],0),cost=sum('Cost'),value=sum('Value'),gain=value-cost;
@@ -247,10 +318,25 @@ async function load(file,history=false){
  showHistory(result,file.name||'Illustrative sample');
  }else{historySeq++;data=result;
  if(typeof resetQuotes==='function'){brokerNote='';resetQuotes()}
- $('source').textContent=(file.name||'Sample portfolio · Illustrative positions')+' · INR';$('comparison').replaceChildren();render()}
+ $('source').textContent=(file.name||'Sample portfolio · Illustrative positions')+' · INR';chartObserver?.disconnect();$('comparison').replaceChildren();render()}
  }catch(e){$('error').textContent='Import failed. '+e.message+' Previous results unchanged.'}
 }
 for(let id of ['file','hist'])$(id).onchange=e=>{if(e.target.files.length)load(e.target.files[0],id==='hist');e.target.value=''};
 $('export').onclick=()=>{if(!data.length)return;let keys=Object.keys(data[0]),csv=[keys,...data.map(d=>keys.map(k=>d[k]))].map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='portfolio-report.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)};
 $('demo').onclick=async()=>{await load('/sample.csv');if($('source').textContent.startsWith('Sample portfolio'))await load('/history.csv',true)};$('demo').click();
+
+// After verifying site ownership, set this public code AND allow only that
+// site's https://CODE.goatcounter.com/count in img-src. Never add a token.
+const visitSite='';
+if (/^[a-z0-9-]+$/.test(visitSite) && location.origin==='https://jatingarg02.github.io'
+    && location.pathname==='/portfoliolens-india/') {
+  $('privacy').textContent=' · GoatCounter counts page visits only. No holdings or filenames are sent.';
+  if(navigator.doNotTrack!=='1' && !navigator.globalPrivacyControl){
+    const pixel=new Image(1,1);
+    pixel.referrerPolicy='no-referrer';
+    pixel.alt='';
+    pixel.src='https://'+visitSite+'.goatcounter.com/count?p=/portfoliolens-india/';
+    $('privacy').append(pixel);
+  }
+}
 </script></html>
