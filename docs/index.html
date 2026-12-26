@@ -2,7 +2,7 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PortfolioLens India | Portfolio dashboard</title>
 <meta name="description" content="Explore a sample Indian stock portfolio, analyse sector exposure and compare returns against Nifty 50. CSV files are processed in your browser.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob: https://portfoliolens-india.goatcounter.com/count; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#162c37;font:14px/1.5 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
@@ -325,18 +325,24 @@ for(let id of ['file','hist'])$(id).onchange=e=>{if(e.target.files.length)load(e
 $('export').onclick=()=>{if(!data.length)return;let keys=Object.keys(data[0]),csv=[keys,...data.map(d=>keys.map(k=>d[k]))].map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='portfolio-report.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)};
 $('demo').onclick=async()=>{await load('/sample.csv');if($('source').textContent.startsWith('Sample portfolio'))await load('/history.csv',true)};$('demo').click();
 
-// After verifying site ownership, set this public code AND allow only that
-// site's https://CODE.goatcounter.com/count in img-src. Never add a token.
-const visitSite='';
+// Fixed public path only. Never include query strings, filenames or holdings.
+const visitSite='portfoliolens-india';
 if (/^[a-z0-9-]+$/.test(visitSite) && location.origin==='https://jatingarg02.github.io'
-    && location.pathname==='/portfoliolens-india/') {
-  $('privacy').textContent=' · GoatCounter counts page visits only. No holdings or filenames are sent.';
+    && ['/portfoliolens-india/','/portfoliolens-india/index.html'].includes(location.pathname)) {
+  const notice=$('privacy');
+  notice.textContent=' · GoatCounter counts page visits. No holdings or filenames are sent. ';
+  const policy=txt(notice,'a','Privacy policy');
+  policy.href='https://www.goatcounter.com/help/privacy';
+  policy.rel='noreferrer noopener';
+  policy.target='_blank';
   if(navigator.doNotTrack!=='1' && !navigator.globalPrivacyControl){
     const pixel=new Image(1,1);
     pixel.referrerPolicy='no-referrer';
     pixel.alt='';
+    pixel.onload=()=>{policy.title='GoatCounter responded to this page visit'};
+    pixel.onerror=()=>{policy.title='Visit counter unavailable'};
     pixel.src='https://'+visitSite+'.goatcounter.com/count?p=/portfoliolens-india/';
     $('privacy').append(pixel);
-  }
+  }else notice.append(' · Visit counting disabled by your privacy settings.');
 }
 </script></html>
